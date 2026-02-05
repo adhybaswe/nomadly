@@ -1,50 +1,72 @@
-# Welcome to your Expo app 👋
+# Nomadly 🌍✈️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Nomadly** is a premium lifestyle travel application designed for modern explorers. It helps users discover "Hidden Gems" — unique, off-the-beaten-path destinations — with an editorial-grade user interface.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- **🏝️ Immersive Discovery Feed**: Explore curated destinations with high-fidelity imagery and smooth transitions.
+- **🔍 Category Browsing**: Filter spots by "Mountains", "Coastal", "Forest", and "Heritage".
+- **📅 Booking System**: Seamless booking flow with date selection, guest management, and payment summary.
+- **🎒 My Trips**: Manage your upcoming and past adventures in a dedicated tab.
+- **💎 The Vault**: Save your favorite spots to a personal wishlist.
+- **🔔 Notification Center**: Stay updated on trip status and new discoveries.
+- **🌓 Adaptive Theme**: Beautifully crafted Light and Dark modes.
 
+## 🛠️ Tech Stack
+
+- **Framework**: [Expo SDK 52](https://expo.dev)
+- **Language**: TypeScript
+- **Styling**: [NativeWind v4](https://www.nativewind.dev/) (Tailwind CSS for React Native)
+- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/) (File-based routing)
+- **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- **Icons**: Ionicons (@expo/vector-icons)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js & npm/pnpm/yarn installed.
+- Expo Go app on your mobile device (iOS/Android) or an Emulator.
+
+### Installation
+
+1. **Clone the repository** (if applicable)
+
+2. **Install dependencies**
    ```bash
+   pnpm install
+   # or
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
-   npx expo start
+   npx expo start -c
    ```
+   *Note: The `-c` flag clears the metro bundler cache, recommended for NativeWind.*
 
-In the output, you'll find options to open the app in a
+4. **Run on Device**
+   - Scan the QR code with **Expo Go** (Android) or the **Camera** app (iOS).
+   - Press `a` for Android Emulator or `i` for iOS Simulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📂 Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+/app
+  ├── (tabs)           # Main tab navigation (Home, Trips, Vault, Profile)
+  ├── details/[id].tsx # Dynamic destination detail screen
+  ├── booking.tsx      # Booking flow screen
+  ├── notifications.tsx# Notification center
+  ├── _layout.tsx      # Root layout and theme provider
+  └── global.css       # Tailwind directives
+/components            # Reusable UI components
+/assets                # Images and fonts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎨 Design Philosophy
 
-## Learn more
+Nomadly emphasizes **"Elegance & Space"**. We use glassmorphism, subtle gradients, and generous whitespace to create a premium feel that puts the content first.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+*Built with ❤️ by Antigravity AI & Adhy*
