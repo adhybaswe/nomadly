@@ -1,112 +1,133 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useNavigation, useRouter } from 'expo-router'; // Keep useRouter if needed for static, but use nav for internal
+import { useColorScheme } from 'nativewind';
+import React from 'react';
+import {
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+const SAVED_ITEMS = [
+  {
+    id: '2',
+    title: 'Mount Fuji',
+    location: 'Honshu, Japan',
+    image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=800&auto=format&fit=crop',
+    rating: 4.9,
+    category: 'Mountains',
+    color: 'bg-slate-200 dark:bg-slate-800'
+  },
+  {
+    id: '4',
+    title: 'Petra City',
+    location: "Ma'an, Jordan",
+    image: 'https://images.unsplash.com/photo-1579606155684-033559389f41?q=80&w=800&auto=format&fit=crop',
+    rating: 4.9,
+    category: 'Heritage',
+    color: 'bg-orange-200 dark:bg-orange-900/40'
+  }
+];
 
-export default function TabTwoScreen() {
+export default function VaultScreen() {
+  const router = useRouter();
+  const navigation = useNavigation();
+  const { colorScheme } = useColorScheme();
+
+  const navigateToDetail = (id: string) => {
+    // @ts-ignore
+    navigation.navigate('details/[id]', { id });
+  };
+
+  const navigateToHome = () => {
+    // @ts-ignore
+    navigation.navigate('index');
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <SafeAreaView className="flex-1 bg-white dark:bg-slate-950">
+      <View className="px-6 pt-4 pb-2 border-b border-slate-50 dark:border-slate-900">
+        <Text className="text-slate-900 dark:text-white text-3xl font-extrabold tracking-tight">
+          Your Vault.
+        </Text>
+        <Text className="text-slate-500 dark:text-slate-400 font-medium">
+          {SAVED_ITEMS.length} destinations saved
+        </Text>
+      </View>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ padding: 24 }}
+      >
+        {SAVED_ITEMS.length === 0 ? (
+          <View className="flex-1 items-center justify-center py-20">
+            <View className="bg-slate-100 dark:bg-slate-900 p-8 rounded-full mb-6">
+              <Ionicons name="bookmark-outline" size={48} color="#94a3b8" />
+            </View>
+            <Text className="text-slate-900 dark:text-white text-xl font-bold mb-2 text-center">
+              Your vault is empty
+            </Text>
+            <Text className="text-slate-500 text-center px-10">
+              Start exploring and save your favorite hidden gems here.
+            </Text>
+            <TouchableOpacity
+              onPress={navigateToHome}
+              className="mt-8 bg-indigo-600 px-8 py-4 rounded-2xl shadow-lg shadow-indigo-500/30"
+            >
+              <Text className="text-white font-bold">Start Exploring</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View className="gap-6">
+            {SAVED_ITEMS.map((item) => (
+              <TouchableOpacity
+                key={item.id}
+                onPress={() => navigateToDetail(item.id)}
+                className="flex-row bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-800"
+              >
+                <View className={`w-32 h-32 ${item.color}`}>
+                  <Image
+                    source={{ uri: item.image }}
+                    style={{ width: '100%', height: '100%' }}
+                    contentFit="cover"
+                    transition={400}
+                  />
+                </View>
+                <View className="flex-1 p-4 justify-between">
+                  <View>
+                    <View className="flex-row justify-between items-start">
+                      <Text className="text-slate-900 dark:text-white text-lg font-bold flex-1" numberOfLines={1}>
+                        {item.title}
+                      </Text>
+                      <TouchableOpacity className="ml-2">
+                        <Ionicons name="bookmark" size={20} color="#6366f1" />
+                      </TouchableOpacity>
+                    </View>
+                    <View className="flex-row items-center mt-1">
+                      <Ionicons name="location-outline" size={12} color="#94a3b8" />
+                      <Text className="text-slate-500 dark:text-slate-400 text-xs ml-1 font-medium" numberOfLines={1}>
+                        {item.location}
+                      </Text>
+                    </View>
+                  </View>
+                  <View className="flex-row justify-between items-center">
+                    <View className="bg-white dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-100 dark:border-slate-700 flex-row items-center">
+                      <Ionicons name="star" size={10} color="#fbbf24" />
+                      <Text className="text-slate-900 dark:text-white text-[10px] font-bold ml-1">{item.rating}</Text>
+                    </View>
+                    <Text className="text-indigo-600 dark:text-indigo-400 font-bold text-xs uppercase tracking-tighter">
+                      See Details
+                    </Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});
